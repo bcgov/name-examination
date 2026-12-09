@@ -10,6 +10,8 @@
         :highlight="highlight"
         :indicate-draft="indicateDraft"
         :testID="`choice${i + 1}`" 
+        :accesskey="selectable ? String(i + 1) : undefined"
+        @select="selectedChoice = choice.choice; emit('select', $event)"
       />
     </li>
   </ol>
@@ -33,11 +35,21 @@ const props = defineProps<{
   highlight?: boolean
   /** Show '(DRAFT)' next to a name choice that has not been examined yet. */
   indicateDraft?: boolean
+  /** Make each name clickable (accesskey 1, 2, 3) and emit `select` with the name. */
+  selectable?: boolean
+}>()
+
+const emit = defineEmits<{
+  (e: 'select', name: string): void
 }>()
 
 const sortedChoices = computed(() => props.choices.sort((a, b) => a.choice - b.choice))
 
-const isCurrent = (choice: number) => props.currentChoice === choice
+/** The name choice last clicked (accesskey 1, 2, 3), until the current choice changes. */
+const selectedChoice = ref<number>()
+watch(() => props.currentChoice, () => (selectedChoice.value = undefined))
+
+const isCurrent = (choice: number) => (selectedChoice.value ?? props.currentChoice) === choice
 
 /**
  * Gets the decision reason(s) whether or not there's anything in the decision text field.
