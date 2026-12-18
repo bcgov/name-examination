@@ -51,12 +51,17 @@ const nrStatus = computed(() => {
 })
 
 // Find the last Idir that edited the NR in transations
-onMounted(async () => {
-  if (!examinerStatus.value?.includes('idir')) {
-    const lastIdirUpdate = await transactions.getLatestIdir(examine.nrNumber)
+// (waits for the NR number, it isn't set yet when this first mounts)
+watch(
+  () => examine.nrNumber,
+  async (nrNumber) => {
+    examinerStatus.value = examine.examiner
+    if (!nrNumber || examinerStatus.value?.includes('idir')) return
+    const lastIdirUpdate = await transactions.getLatestIdir(nrNumber)
     if (lastIdirUpdate !== 'N/A') {
       examinerStatus.value = lastIdirUpdate
     }
-  }
-})
+  },
+  { immediate: true }
+)
 </script>
