@@ -154,23 +154,9 @@ function moveWordToDescriptive() {
   distinctive.value = words.join(' ')
 }
 
-/** Fill the search boxes from a clicked name choice (no search is run). */
-function fillFromName(name: string) {
-  searchString.value = name
-  exactSearchString.value = ''
-  const split = splitDistinctiveDescriptive(name)
-  distinctive.value = split.distinctive
-  descriptive.value = split.descriptive
-}
-
 onMounted(() => {
   tabCycle.register(0, NAME_SEARCH_ID)
   tabCycle.register(1, EXACT_SEARCH_ID)
-  emitter.on('fillSearch', fillFromName)
-})
-
-onUnmounted(() => {
-  emitter.off('fillSearch', fillFromName)
 })
 
 watch(
