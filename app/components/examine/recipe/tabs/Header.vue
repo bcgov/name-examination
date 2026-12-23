@@ -39,6 +39,8 @@
       />
       <span>auto add</span>
     </label>
+
+    <ExamineRecipeConflictsSearchDetails />
   </TabList>
 </template>
 
